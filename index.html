@@ -30,11 +30,11 @@
       <!-- MENU DE NAVEGAÇÃO SUPERIOR -->
       <nav class="nav-menu">
         <a href="#topo" class="nav-link">Home</a>
+        <a href="#confirmacao" class="nav-link">Confirmação</a>
         <a href="#cerimonia" class="nav-link">Cerimônia</a>
         <a href="#recepcao" class="nav-link">Recepção</a>
         <a href="#dress-code" class="nav-link">Dress code</a>
         <a href="#presentes" class="nav-link">Presentes</a>
-        <a href="#confirmacao" class="nav-link">Confirmação</a>
       </nav>
       <div class="hero-background"></div>
       <div class="monograma-inicial-container">
@@ -84,6 +84,64 @@
         <img src="./imgs/2.jpeg" alt="" />
         <img src="./imgs/4.jpeg" alt="" />
       </div>
+
+      <section id="confirmacao" class="section-block">
+        <h2>Confirmação de Presença</h2>
+        <div class="separador">
+          <span></span>
+        </div>
+
+        <div class="rsvp-container">
+          <p>
+            1 - Busque seu nome: Digite o seu nome (ou o sobrenome da família)
+            no campo abaixo e clique no convite que aparecer.
+          </p>
+          <p>
+            2 - Responda por todos: Ao abrir o convite, você verá a lista de
+            pessoas da sua família ou casal. Marque "Vou" ou "Não vou" abaixo de
+            cada nome.
+          </p>
+          <p>
+            3 - Finalize: O botão de Confirmar presença só funciona depois que
+            você responder por todas as pessoas da lista.
+          </p>
+
+          <input
+            id="nomePesquisa"
+            class="rsvp-input"
+            type="text"
+            placeholder="Digite seu nome"
+          />
+
+          <button class="rsvp-btn" onclick="pesquisar()">Pesquisar</button>
+
+          <div id="loading" class="status-msg hidden">⏳ Carregando...</div>
+
+          <div id="resultadoPesquisa" class="rsvp-results"></div>
+
+          <div id="convite" class="hidden">
+            <h3 id="principalNome"></h3>
+
+            <div id="areaConfirmacao">
+              <div id="listaConvidados"></div>
+
+              <button
+                id="botaoConfirmar"
+                class="rsvp-btn"
+                onclick="confirmar()"
+              >
+                Confirmar presença
+              </button>
+
+              <div id="loading_confirm" class="status-confirm hidden">
+                ⏳ Respondendo confirmação...
+              </div>
+            </div>
+          </div>
+
+          <div id="mensagem" class="status-msg"></div>
+        </div>
+      </section>
 
       <!-- SEÇÃO CERIMÔNIA -->
       <section id="cerimonia" class="section-block">
@@ -221,64 +279,6 @@
 
         <div class="gift-grid" id="giftGrid">
           <!-- Os cards de presentes serão gerados dinamicamente aqui -->
-        </div>
-      </section>
-
-      <section id="confirmacao" class="section-block">
-        <h2>Confirmação de Presença</h2>
-        <div class="separador">
-          <span></span>
-        </div>
-
-        <div class="rsvp-container">
-          <p>
-            1 - Busque seu nome: Digite o seu nome (ou o sobrenome da família)
-            no campo abaixo e clique no convite que aparecer.
-          </p>
-          <p>
-            2 - Responda por todos: Ao abrir o convite, você verá a lista de
-            pessoas da sua família ou casal. Marque "Vou" ou "Não vou" abaixo de
-            cada nome.
-          </p>
-          <p>
-            3 - Finalize: O botão de Confirmar presença só funciona depois que
-            você responder por todas as pessoas da lista.
-          </p>
-
-          <input
-            id="nomePesquisa"
-            class="rsvp-input"
-            type="text"
-            placeholder="Digite seu nome"
-          />
-
-          <button class="rsvp-btn" onclick="pesquisar()">Pesquisar</button>
-
-          <div id="loading" class="status-msg hidden">⏳ Carregando...</div>
-
-          <div id="resultadoPesquisa" class="rsvp-results"></div>
-
-          <div id="convite" class="hidden">
-            <h3 id="principalNome"></h3>
-
-            <div id="areaConfirmacao">
-              <div id="listaConvidados"></div>
-
-              <button
-                id="botaoConfirmar"
-                class="rsvp-btn"
-                onclick="confirmar()"
-              >
-                Confirmar presença
-              </button>
-
-              <div id="loading_confirm" class="status-confirm hidden">
-                ⏳ Respondendo confirmação...
-              </div>
-            </div>
-          </div>
-
-          <div id="mensagem" class="status-msg"></div>
         </div>
       </section>
     </div>
